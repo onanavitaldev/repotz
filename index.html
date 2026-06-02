@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepOtz — Next-Gen Reputation Optimization AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vue.js 3 (CDN) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#007a55', /* Bleu cobalt premium */
+                            hover: '#09553e',
+                            light: '#eff6ff',
+                            lightBg: '#ffffff',
+                            card: '#f8fafc',
+                            border: '#e2e8f0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700&family=Space+Mono&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #334155;
+        }
+        .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+        /* Animation du défilement infini vertical */
+        @keyframes marquee {
+            0% { transform: translateY(0%); }
+            100% { transform: translateY(-50%); }
+        }
+        .marquee-vertical {
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-vertical:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-black selection:text-white">
+
+    <div id="app" class="relative min-h-screen bg-white">
+        
+        <!-- BANDEAU DE NOTIFICATION -->
+        <div class="w-full bg-black py-2.5 px-4 text-center text-[11px] font-mono tracking-wider text-blue-300 flex items-center justify-center gap-2">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
+            93% OF CONSUMERS READ REVIEWS BEFORE BUYING. ARE YOU VISIBLE?
+        </div>
+
+        <!-- NAVIGATION -->
+        <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-brand-border px-4 md:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-8">
+                <a href="#hero" class="text-slate-950 font-extrabold tracking-tight text-xl flex items-center gap-1.5">
+                    repotz<span class="text-brand">.</span>
+                </a>
+                <nav class="hidden lg:flex items-center space-x-6 text-xs font-semibold tracking-wide text-slate-500">
+                    <a href="#services" class="hover:text-slate-950 transition-colors">Services</a>
+                    <a href="#features" class="hover:text-slate-950 transition-colors">Features</a>
+                    <a href="#roi-calculator" class="hover:text-slate-950 transition-colors">Cost of Inaction</a>
+                    <a href="#framework" class="hover:text-slate-950 transition-colors">RepOtz Framework™</a>
+                    <a href="#faq" class="hover:text-slate-950 transition-colors">FAQ</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-semibold">
+                <a href="#login" class="text-slate-600 hover:text-slate-950 transition-colors">Login</a>
+                <a href="#pricing" class="bg-brand text-white px-4 py-2.5 rounded-lg hover:bg-brand-hover transition-all shadow-md shadow-brand/10">
+                    Claim Your Business ⇢
+                </a>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 md:px-8">
+            
+            <!-- HERO SECTION -->
+            <section id="hero" class="min-h-[85vh] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-12 pb-20">
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <div class="hero-badge opacity-0 translate-y-4 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-border bg-slate-50 text-xs font-medium text-slate-700 shadow-sm">
+                        <span class="text-amber-500 font-bold">★ 4.9</span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-600 font-mono text-[11px]">+128 new reviews this month</span>
+                    </div>
+                    
+                    <h1 class="hero-title opacity-0 translate-y-4 text-4xl md:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.1]">
+                        Turn social traffic <br><span class="text-brand">into 5-star revenue.</span>
+                    </h1>
+                    
+                    <p class="hero-desc opacity-0 translate-y-4 text-sm md:text-base text-slate-500 max-w-xl leading-relaxed">
+                        Stop losing customers to competitors with better ratings. RepOtz captures your social media traffic, automates review collection, and pushes your business to the top of search & AI recommendations.
+                    </p>
+
+                    <div class="hero-btns opacity-0 translate-y-4 flex flex-col sm:flex-row gap-3 pt-2 w-full sm:w-auto">
+                        <a href="#pricing" class="bg-brand hover:bg-brand-hover text-white text-center text-xs font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-brand/20">
+                            Start Free Trial ⇢
+                        </a>
+                        <a href="#roi-calculator" class="bg-slate-50 hover:bg-slate-100 text-slate-800 text-center text-xs font-semibold px-8 py-4 rounded-xl border border-brand-border transition-all">
+                            Calculate Loss ⇢
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Images Colonnes Défilantes -->
+                <div class="lg:col-span-5 h-[480px] bg-slate-50 rounded-2xl border border-brand-border overflow-hidden relative grid grid-cols-2 gap-4 p-4 shadow-inner">
+                    <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent z-10 pointer-events-none"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none"></div>
+                    
+                    <div class="flex flex-col gap-4 marquee-vertical">
+                        <div v-for="img in socialColumn1" class="bg-white p-3 rounded-xl border border-brand-border shadow-sm space-y-2 group">
+                            <div class="relative overflow-hidden rounded-lg">
+                                <img :src="img.src" :alt="img.platform" class="w-full h-32 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                                <span class="absolute top-2 right-2 bg-black/70 backdrop-blur-md text-[9px] px-2 py-0.5 rounded text-white font-mono tracking-widest uppercase">
+                                    {{ img.platform }}
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] font-mono">
+                                <span class="font-bold text-slate-800">{{ img.user }}</span>
+                                <span class="text-brand">5.0 ★</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-4 marquee-vertical" style="animation-direction: reverse; animation-duration: 24s;">
+                        <div v-for="img in socialColumn2" class="bg-white p-3 rounded-xl border border-brand-border shadow-sm space-y-2 group">
+                            <div class="relative overflow-hidden rounded-lg">
+                                <img :src="img.src" :alt="img.platform" class="w-full h-32 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                                <span class="absolute top-2 right-2 bg-black/70 backdrop-blur-md text-[9px] px-2 py-0.5 rounded text-white font-mono tracking-widest uppercase">
+                                    {{ img.platform }}
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] font-mono">
+                                <span class="font-bold text-slate-800">{{ img.user }}</span>
+                                <span class="text-brand">5.0 ★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NOUVELLE SECTION: SERVICES CRÉATIVE & PREMIUM (ASYMÉTRIQUE) -->
+            <section id="services" class="scroll-section py-24 border-t border-brand-border relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Colonne gauche fixe au scroll sur Desktop pour un effet éditorial -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+                        <span class="font-mono text-xs text-brand uppercase tracking-widest block font-bold">⇢ CREATIVE SUITE</span>
+                        <h2 class="text-3xl md:text-5xl font-black text-slate-950 tracking-tight leading-none">
+                            Engineered for continuous growth.
+                        </h2>
+                        <p class="text-xs text-slate-500 leading-relaxed max-w-sm">
+                            We don't do static listings. We build structural systems that interface between your organic customer satisfaction and algorithmic local discovery engines.
+                        </p>
+                        
+                        <!-- Image Premium Contextuelle Intégrée -->
+                        <div class="pt-6 relative overflow-hidden rounded-2xl border border-brand-border bg-slate-50 p-2 group shadow-sm">
+                            <img src="https://images.pexels.com/photos/14765792/pexels-photo-14765792.jpeg" 
+                                 alt="Premium operational workflow digital system" 
+                                 class="w-full h-56 object-cover rounded-xl filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700 ease-out">
+                            <div class="absolute bottom-4 left-4 right-4 bg-slate-950/90 backdrop-blur-md p-3 rounded-lg border border-white/10 text-white font-mono text-[10px] flex justify-between items-center">
+                                <span>SYSTEM_INFRASTRUCTURE</span>
+                                <span class="text-brand">v2.0.26</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne droite : Grid des services d'architectures asymétriques -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div v-for="(service, idx) in structuralServices" :key="idx" 
+                             class="p-8 bg-brand-card border border-brand-border rounded-2xl hover:border-brand/40 transition-all duration-300 group flex flex-col justify-between min-h-[220px]">
+                            <div>
+                                <div class="flex justify-between items-start">
+                                    <span class="font-mono text-[11px] text-slate-400">⇢ {{ service.id }}</span>
+                                    <span class="text-brand text-xl group-hover:translate-x-1 transition-transform duration-300">⇢</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-950 mt-4 mb-2 tracking-tight">
+                                    {{ service.title }}
+                                </h3>
+                                <p class="text-xs text-slate-500 leading-relaxed max-w-xl">
+                                    {{ service.description }}
+                                </p>
+                            </div>
+                            
+                            <!-- Tags techniques épurés en bas du service -->
+                            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200/60 mt-4 text-[10px] font-mono text-slate-400">
+                                <span v-for="tag in service.tags" :key="tag" class="bg-white px-2 py-0.5 rounded border border-brand-border">
+                                    {{ tag }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CALCULATEUR DE ROI -->
+            <section id="roi-calculator" class="scroll-section py-20 border-t border-brand-border">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="font-mono text-xs text-rose-500 uppercase tracking-widest block font-bold">⇢ THE COST OF INACTION</span>
+                        <h2 class="text-2xl md:text-4xl font-bold text-slate-950 tracking-tight">How much revenue are you losing right now?</h2>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Bad ratings or lack of recent reviews isn't just an aesthetic issue—it's a direct leak in your sales funnel. Adjust your numbers to discover your hidden growth potential.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-brand-card border border-brand-border p-6 md:p-8 rounded-2xl space-y-6">
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-2">
+                                    <span>Your Monthly Website / Social Visitors</span>
+                                    <span class="text-brand font-mono">{{ traffic }} visitors</span>
+                                </div>
+                                <input type="range" min="500" max="20000" step="500" v-model="traffic" class="w-full accent-brand">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-2">
+                                    <span>Average Customer Value ($ / € / FCFA)</span>
+                                    <span class="text-brand font-mono">{{ cartValue }}</span>
+                                </div>
+                                <input type="range" min="5000" max="100000" step="5000" v-model="cartValue" class="w-full accent-brand">
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-rose-50 border border-rose-100 rounded-xl flex items-center justify-between">
+                            <div>
+                                <h4 class="text-xs font-bold text-rose-950 uppercase tracking-wide">Estimated Monthly Loss</h4>
+                                <p class="text-[11px] text-rose-700 mt-0.5">Customers leaving for your highly-rated competitors.</p>
+                            </div>
+                            <div class="text-xl md:text-2xl font-black text-rose-600 font-mono">
+                                - {{ Math.floor(traffic * 0.04 * cartValue).toLocaleString() }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREMIUM FEATURES -->
+            <section id="features" class="scroll-section py-20 border-t border-brand-border">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-2">
+                    <span class="font-mono text-xs text-brand uppercase tracking-widest block">⇢ ENGINE CAPABILITIES</span>
+                    <h2 class="text-2xl md:text-4xl font-bold text-slate-950 tracking-tight">100% compliant with Google and platform policies.</h2>
+                    <p class="text-xs text-slate-500">No review gating. No manipulation. Just pure reputation growth.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div v-for="(feat, index) in premiumFeatures" :key="index" class="p-6 bg-brand-card border border-brand-border rounded-xl hover:border-slate-300 transition-all group">
+                        <div class="w-10 h-10 rounded-lg bg-white border border-brand-border text-brand flex items-center justify-center text-lg mb-4 group-hover:bg-brand group-hover:text-white transition-colors">
+                            <i :class="feat.icon"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-950 mb-2">{{ feat.title }}</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">{{ feat.desc }}</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ STRATÉGIQUE -->
+            <section id="faq" class="scroll-section py-20 border-t border-brand-border max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="font-mono text-xs text-brand uppercase tracking-widest block mb-2">⇢ STRATEGIC FAQ</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-950 tracking-tight">Frequently Asked Questions</h2>
+                    <p class="text-xs text-slate-500 mt-1">Everything you need to know before joining the optimization era.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div v-for="(item, index) in faqItems" :key="index" class="p-5 bg-brand-card border border-brand-border rounded-xl">
+                        <h4 class="text-xs font-bold text-slate-950 flex justify-between items-center cursor-pointer" @click="item.open = !item.open">
+                            <span>{{ item.question }}</span>
+                            <span class="text-brand font-mono">{{ item.open ? '[-]' : '[+]' }}</span>
+                        </h4>
+                        <p v-if="item.open" class="text-xs text-slate-500 mt-3 leading-relaxed border-t border-brand-border/60 pt-3">
+                            {{ item.answer }}
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRICING CARD -->
+            <section id="pricing" class="scroll-section py-20 border-t border-brand-border text-center max-w-4xl mx-auto">
+                <span class="font-mono text-xs text-brand uppercase tracking-widest block mb-2">⇢ INSTANT ACCESS</span>
+                <h2 class="text-2xl md:text-4xl font-bold text-slate-950 tracking-tight mb-4">Scale Your Business Revenue Today</h2>
+                
+                <div class="mt-8 bg-brand-card border border-brand-border p-8 rounded-2xl text-left space-y-6 max-w-xl mx-auto relative">
+                    <div class="text-xs font-mono text-brand uppercase font-bold">14-Day Free Trial</div>
+                    <h3 class="text-lg font-bold text-slate-950">Ready to Transform Your Online Reputation?</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Start attracting more customers and growing your business. No credit card required to start. Cancel whenever you want.</p>
+                    
+                    <div class="grid grid-cols-3 gap-2 py-3 text-center border-y border-brand-border bg-white rounded-lg">
+                        <div class="p-1"><div class="text-xs font-bold text-slate-950">No Setup Fees</div><div class="text-[9px] text-slate-400 mt-0.5">Zero upfront</div></div>
+                        <div class="p-1 border-x border-brand-border"><div class="text-xs font-bold text-slate-950">Risk-Free</div><div class="text-[9px] text-slate-400 mt-0.5">14 days trial</div></div>
+                        <div class="p-1"><div class="text-xs font-bold text-slate-950">Cancel Anytime</div><div class="text-[9px] text-slate-400 mt-0.5">No contracts</div></div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button class="w-full bg-slate-950 text-white font-semibold text-xs py-3.5 rounded-xl hover:bg-slate-800 transition-colors font-mono tracking-wider">
+                            START MY 14-DAY FREE TRIAL ⇢
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-brand-border bg-slate-50 py-16 px-4 md:px-8 text-slate-500">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-5 space-y-4">
+                    <h3 class="text-slate-950 font-bold font-mono text-lg">repotz<span class="text-brand">.</span></h3>
+                    <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
+                        The smart QR-code platform that helps local businesses filter, manage, and amplify positive customer reviews automatically.
+                    </p>
+                    <div class="text-[11px] font-mono text-slate-400 pt-4">
+                        © 2026 RepOtz. All rights reserved.
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-950 uppercase tracking-wider mb-4">Site Map</h4>
+                        <ul class="space-y-2 text-slate-500">
+                            <li>⇢ Homepage</li>
+                            <li>⇢ Services</li>
+                            <li>⇢ Features</li>
+                            <li>⇢ Pricing</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-950 uppercase tracking-wider mb-4">Tools</h4>
+                        <ul class="space-y-2 text-slate-500">
+                            <li>⇢ QR Code Generator</li>
+                            <li>⇢ Google Review URL</li>
+                            <li>⇢ Reputation Audit</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-950 uppercase tracking-wider mb-4">Legal</h4>
+                        <ul class="space-y-2 text-slate-400">
+                            <li>⇢ Privacy Policy</li>
+                            <li>⇢ Terms of Service</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+                const traffic = ref(3500);
+                const cartValue = ref(25000);
+
+                const socialColumn1 = ref([
+                    { src: 'https://images.pexels.com/photos/9822668/pexels-photo-9822668.jpeg', platform: 'tiktok', user: '@marian_v' },
+                    { src: 'https://images.pexels.com/photos/6146978/pexels-photo-6146978.jpeg?auto=compress&cs=tinysrgb&w=400', platform: 'instagram', user: '@sam.creative' },
+                    { src: 'https://images.pexels.com/photos/7005065/pexels-photo-7005065.jpeg?auto=compress&cs=tinysrgb&w=400', platform: 'youtube', user: '@studio_tech' }
+                ]);
+
+                const socialColumn2 = ref([
+                    { src: 'https://images.pexels.com/photos/8441775/pexels-photo-8441775.jpeg?auto=compress&cs=tinysrgb&w=400', platform: 'linkedin', user: '@dr_kamga' },
+                    { src: 'https://images.pexels.com/photos/14765792/pexels-photo-14765792.jpeg', platform: 'facebook', user: '@lili_boutique' },
+                    { src: 'https://images.pexels.com/photos/6473623/pexels-photo-6473623.jpeg?auto=compress&cs=tinysrgb&w=400', platform: 'tiktok', user: '@cfacile_prod' }
+                ]);
+
+                // Données de la nouvelle section services premium
+                const structuralServices = ref([
+                    {
+                        id: 'SRV_01',
+                        title: 'Algorithmic Optimization Framework',
+                        description: 'We continuous-inject fresh contextual feedback volume into your profiles. This transforms how local LLMs, AI agents, and classic Search Engines categorize and recommend your business over your competitors.',
+                        tags: ['SEO Core', 'Semantic Analysis', 'AI Search']
+                    },
+                    {
+                        id: 'SRV_02',
+                        title: 'Smart Intent Routing Architecture',
+                        description: 'A structural filtering layout that intercepts and parses customer sentiment dynamically. Ensures structural compliance with multi-platform guidelines while providing private friction resolution protocols.',
+                        tags: ['Logic Gate', 'Sentiment Filter', 'TOS Compliant']
+                    },
+                    {
+                        id: 'SRV_03',
+                        title: 'Omnichannel Physical-Digital Bridge',
+                        description: 'Custom high-fidelity dynamic vector systems (QR Engine) customized to map into physical touchpoints like packaging, cards, or workspace layouts to secure high conversion rates.',
+                        tags: ['QR Infrastructure', 'Conversion Systems', 'UX Layout']
+                    }
+                ]);
+
+                const premiumFeatures = ref([
+                    { icon: 'bx bx-git-pull-request', title: 'Compliant Smart Feedback Routing', desc: 'Give every customer the right path to be heard.' },
+                    { icon: 'bx bx-unite', title: 'Multi-Platform Review Gateway', desc: 'Grow on 30+ platforms with a single scan.' },
+                    { icon: 'bx bx-palette', title: 'White-Label Brand Integration', desc: 'Your logo. Your colors. Your domain.' }
+                ]);
+
+                const faqItems = ref([
+                    { question: 'Is RepOtz compliant with Google policies?', answer: 'Yes, 100%. We do not offer review gating or selective filtering that breaks Search Engines guidelines. We offer compliant smart intent routing.', open: true },
+                    { question: 'Can I manage multiple business locations?', answer: 'Absolutely. The platform features an advanced Master Control dashboard designed specifically for multi-location brands and agencies.', open: false }
+                ]);
+
+                return { traffic, cartValue, socialColumn1, socialColumn2, structuralServices, premiumFeatures, faqItems };
+            },
+            mounted() {
+                gsap.registerPlugin(ScrollTrigger);
+
+                const tl = gsap.timeline();
+                tl.to(".hero-badge", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+                  .to(".hero-title", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.3")
+                  .to(".hero-desc", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, "-=0.4")
+                  .to(".hero-btns", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, "-=0.3");
+
+                gsap.utils.toArray('.scroll-section').forEach(section => {
+                    gsap.from(section, {
+                        y: 40,
+                        opacity: 0,
+                        duration: 0.6,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        }
+                    });
+                });
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
